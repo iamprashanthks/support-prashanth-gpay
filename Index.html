@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Prashanth K.S | Buy Me a Coffee</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- QRious Lightweight Client-Side QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+            card: '0 4px 24px -2px rgba(15, 23, 42, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col justify-between selection:bg-amber-100 selection:text-amber-900">
+
+  <!-- Top Subtle Brand Header -->
+  <header class="w-full bg-white/80 backdrop-blur-md border-b border-slate-100 sticky top-0 z-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-100 text-amber-700 font-bold text-sm">
+          ☕
+        </span>
+        <span class="font-display font-bold text-sm sm:text-base tracking-tight text-slate-800">
+          Support Prashanth
+        </span>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Direct UPI • 0% Platform Fee
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="w-full max-w-xl mx-auto px-4 py-8 sm:py-12 flex-grow">
+    
+    <!-- Creator Profile Card -->
+    <section class="bg-white rounded-3xl shadow-soft border border-slate-100 p-6 sm:p-8 mb-6 text-center relative overflow-hidden">
+      <!-- Soft decorative gradient banner -->
+      <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-r from-amber-50 via-orange-50 to-sky-50 border-b border-slate-100/80"></div>
+
+      <!-- Avatar Profile Picture -->
+      <div class="relative z-10 mt-4 mb-3 inline-flex items-center justify-center">
+        <div class="w-20 h-20 rounded-full overflow-hidden bg-gradient-to-br from-slate-900 to-slate-700 shadow-md ring-4 ring-white">
+          <img
+            src="public/assets/profile%20picture.jpeg"
+            alt="Prashanth K.S"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden');"
+          />
+          <div
+            id="avatar-fallback"
+            class="hidden w-full h-full text-white font-display font-extrabold text-2xl flex items-center justify-center"
+          >
+            PK
+          </div>
+        </div>
+        <span title="Verified Creator" class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-sky-500 text-white flex items-center justify-center ring-2 ring-white shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+          </svg>
+        </span>
+      </div>
+
+      <!-- Creator Name & Bio -->
+      <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+        Prashanth K.S
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed">
+        Support my work &amp; indie projects like <span class="font-semibold text-slate-800">Easy Resume AI</span> and <span class="font-semibold text-slate-800">AstroAnimate</span>. Every contribution helps keep tools free and running!
+      </p>
+
+      <!-- Project Tags -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">🚀 Indie Maker</span>
+        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-medium">📄 Easy Resume AI</span>
+        <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-800 text-xs font-medium">✨ AstroAnimate</span>
+      </div>
+    </section>
+
+    <!-- Donation & Dynamic QR Card -->
+    <section id="donation-card" class="bg-white rounded-3xl shadow-soft border border-slate-100 p-6 sm:p-8 transition-all duration-300">
+      
+      <!-- Step 1: Select Amount -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <label class="font-display font-bold text-base sm:text-lg text-slate-900">
+            Choose an amount
+          </label>
+          <span class="text-xs font-medium text-slate-400">Currency: INR (₹)</span>
+        </div>
+
+        <!-- Preset Amount Buttons -->
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 mb-3" id="preset-grid">
+          <button type="button" data-amount="50" class="amount-btn py-3 px-2 rounded-2xl border text-sm sm:text-base font-bold transition-all duration-150 focus:outline-none">
+            ₹50
+          </button>
+          <button type="button" data-amount="100" class="amount-btn py-3 px-2 rounded-2xl border text-sm sm:text-base font-bold transition-all duration-150 focus:outline-none">
+            ₹100
+          </button>
+          <button type="button" data-amount="250" class="amount-btn py-3 px-2 rounded-2xl border text-sm sm:text-base font-bold transition-all duration-150 focus:outline-none">
+            ₹250
+          </button>
+          <button type="button" data-amount="500" class="amount-btn py-3 px-2 rounded-2xl border text-sm sm:text-base font-bold transition-all duration-150 focus:outline-none">
+            ₹500
+          </button>
+          <button type="button" data-amount="1000" class="amount-btn col-span-2 sm:col-span-1 py-3 px-2 rounded-2xl border text-sm sm:text-base font-bold transition-all duration-150 focus:outline-none">
+            ₹1000
+          </button>
+        </div>
+
+        <!-- Optional Custom Amount Input -->
+        <div class="relative mt-2">
+          <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 font-bold text-base">
+            ₹
+          </span>
+          <input
+            type="number"
+            id="custom-amount"
+            min="1"
+            max="100000"
+            placeholder="Or enter custom amount (e.g. 150)"
+            class="w-full pl-9 pr-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-amber-400 focus:ring-4 focus:ring-amber-100 transition-all outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Optional Supporter Note -->
+      <div class="mt-5 space-y-3">
+        <input
+          type="text"
+          id="supporter-name"
+          placeholder="Your name or @handle (optional)"
+          class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-sky-400 focus:ring-4 focus:ring-sky-50 transition-all outline-none"
+        />
+        <textarea
+          id="supporter-note"
+          rows="2"
+          placeholder="Say something nice... (optional)"
+          class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-sky-400 focus:ring-4 focus:ring-sky-50 transition-all outline-none resize-none"
+        ></textarea>
+      </div>
+
+      <!-- Divider -->
+      <div class="my-6 border-t border-slate-100"></div>
+
+      <!-- Step 2: Dynamic Fixed-Amount UPI QR Box -->
+      <div class="bg-slate-50/90 rounded-3xl p-5 sm:p-6 border border-slate-200/70 flex flex-col items-center text-center">
+        
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-semibold mb-3">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+          Amount Locked: <span id="badge-amount" class="font-bold">₹100</span>
+        </div>
+
+        <!-- QR Code Canvas Container -->
+        <div class="bg-white p-4 rounded-2xl shadow-card border border-slate-100 relative group">
+          <canvas id="upi-qr-canvas" class="rounded-lg block mx-auto"></canvas>
+        </div>
+
+        <!-- Scan Caption -->
+        <p class="mt-3.5 font-display font-bold text-base sm:text-lg text-slate-900">
+          Scan to pay <span id="caption-amount" class="text-amber-600">₹100</span> via any UPI app
+        </p>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Amount is pre-filled automatically — just enter your UPI PIN
+        </p>
+
+        <!-- Supported UPI Apps Strip -->
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-slate-600">
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200/80 shadow-2xs">GPay</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200/80 shadow-2xs">PhonePe</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200/80 shadow-2xs">Paytm</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200/80 shadow-2xs">BHIM UPI</span>
+        </div>
+
+        <!-- Copy UPI ID Bar -->
+        <div class="mt-4 w-full max-w-xs flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+          <span class="font-mono text-slate-700 truncate select-all" id="upi-id-text">ksaiprashanth05@okicici</span>
+          <button
+            type="button"
+            id="copy-upi-btn"
+            class="ml-2 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 font-semibold transition-all shrink-0"
+          >
+            Copy ID
+          </button>
+        </div>
+
+        <!-- Export / Share Dynamic QR Image -->
+        <div class="mt-3 w-full max-w-xs flex items-center gap-2">
+          <button
+            type="button"
+            id="download-qr-btn"
+            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-100 active:scale-[0.98] border border-slate-200 text-slate-800 text-xs font-semibold shadow-2xs transition-all"
+          >
+            <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"></path>
+            </svg>
+            <span>Download QR</span>
+          </button>
+          <button
+            type="button"
+            id="share-qr-btn"
+            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-[0.98] border border-amber-200/80 text-amber-900 text-xs font-semibold shadow-2xs transition-all"
+          >
+            <svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+            </svg>
+            <span>Share QR</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-6 space-y-3">
+        <!-- Mobile Deep-Link Button -->
+        <a
+          id="upi-deep-link"
+          href="upi://pay?pa=ksaiprashanth05@okicici&pn=Prashanth%20K.S&am=100&cu=INR&tn=Support%20Prashanth%20KS"
+          class="w-full py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-display font-bold text-base shadow-md flex items-center justify-center gap-2 transition-all"
+        >
+          <span>Pay <span id="btn-amount">₹100</span> with UPI App</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </a>
+
+        <!-- Confirm / Thank You Trigger -->
+        <button
+          type="button"
+          id="confirm-paid-btn"
+          class="w-full py-3 px-6 rounded-2xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-display font-bold text-sm sm:text-base transition-all shadow-xs"
+        >
+          I've Completed the Payment 🎉
+        </button>
+      </div>
+    </section>
+
+    <!-- Thank You Confirmation Card (Hidden by Default) -->
+    <section id="thank-you-card" class="hidden bg-white rounded-3xl shadow-soft border border-emerald-100 p-8 text-center">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl">
+        💛
+      </div>
+      <h2 class="font-display font-extrabold text-2xl text-slate-900">
+        Thank you so much<span id="thank-you-name"></span>!
+      </h2>
+      <p class="mt-2 text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+        Your support of <span id="thank-you-amount" class="font-bold text-slate-900">₹100</span> means a lot and directly fuels future updates for <span class="font-semibold">Easy Resume AI</span> and <span class="font-semibold">AstroAnimate</span>.
+      </p>
+
+      <!-- Preview Supporter Note if Entered -->
+      <div id="thank-you-note-box" class="hidden mt-5 p-4 rounded-2xl bg-amber-50/70 border border-amber-100 text-left max-w-md mx-auto">
+        <p class="text-xs font-semibold text-amber-800 uppercase tracking-wider mb-1">Your Note</p>
+        <p id="thank-you-note-text" class="text-sm text-slate-700 italic"></p>
+      </div>
+
+      <button
+        type="button"
+        id="reset-btn"
+        class="mt-6 px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-colors"
+      >
+        Send Another Contribution
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="w-full py-6 text-center text-xs text-slate-400">
+    <p>Powered by Direct UPI • Built for Prashanth K.S</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"
+  >
+    UPI ID copied to clipboard!
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    (function () {
+      // Creator UPI Configuration
+      const UPI_ID = 'ksaiprashanth05@okicici';
+      const PAYEE_NAME = 'Prashanth K.S';
+      const TRANSACTION_NOTE = 'Support Prashanth KS';
+      const DEFAULT_AMOUNT = 100;
+
+      let selectedAmount = DEFAULT_AMOUNT;
+
+      // DOM Elements
+      const presetButtons = document.querySelectorAll('.amount-btn');
+      const customAmountInput = document.getElementById('custom-amount');
+      const supporterNameInput = document.getElementById('supporter-name');
+      const supporterNoteInput = document.getElementById('supporter-note');
+
+      const qrCanvas = document.getElementById('upi-qr-canvas');
+      const badgeAmount = document.getElementById('badge-amount');
+      const captionAmount = document.getElementById('caption-amount');
+      const btnAmount = document.getElementById('btn-amount');
+      const upiDeepLink = document.getElementById('upi-deep-link');
+      const copyUpiBtn = document.getElementById('copy-upi-btn');
+      const downloadQrBtn = document.getElementById('download-qr-btn');
+      const shareQrBtn = document.getElementById('share-qr-btn');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      const donationCard = document.getElementById('donation-card');
+      const thankYouCard = document.getElementById('thank-you-card');
+      const confirmPaidBtn = document.getElementById('confirm-paid-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const thankYouName = document.getElementById('thank-you-name');
+      const thankYouAmount = document.getElementById('thank-you-amount');
+      const thankYouNoteBox = document.getElementById('thank-you-note-box');
+      const thankYouNoteText = document.getElementById('thank-you-note-text');
+
+      // Initialize QRious instance
+      const qr = new QRious({
+        element: qrCanvas,
+        size: 210,
+        level: 'M',
+        background: '#ffffff',
+        foreground: '#0f172a'
+      });
+
+      // Build UPI Deep-Link URI
+      function buildUpiUri(amount) {
+        const cleanAmount = Math.max(1, Number(amount) || DEFAULT_AMOUNT);
+        const params = new URLSearchParams({
+          pa: UPI_ID,
+          pn: PAYEE_NAME,
+          am: cleanAmount.toString(),
+          cu: 'INR',
+          tn: TRANSACTION_NOTE
+        });
+        return `upi://pay?${params.toString().replace(/\+/g, '%20')}`;
+      }
+
+      // Highlight Active Preset Button
+      function updateButtonStyles(activeAmt) {
+        presetButtons.forEach((btn) => {
+          const btnAmt = Number(btn.dataset.amount);
+          if (btnAmt === activeAmt) {
+            btn.className =
+              'amount-btn py-3 px-2 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-950 text-sm sm:text-base font-extrabold shadow-xs transition-all duration-150 focus:outline-none';
+          } else {
+            btn.className =
+              'amount-btn py-3 px-2 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-sm sm:text-base font-bold transition-all duration-150 focus:outline-none';
+          }
+        });
+      }
+
+      // Update UI, QR Code, and Deep Link
+      function setAmount(amount) {
+        const validAmount = Math.max(1, Math.floor(Number(amount) || DEFAULT_AMOUNT));
+        selectedAmount = validAmount;
+
+        const uri = buildUpiUri(validAmount);
+        qr.value = uri;
+
+        badgeAmount.textContent = `₹${validAmount}`;
+        captionAmount.textContent = `₹${validAmount}`;
+        btnAmount.textContent = `₹${validAmount}`;
+        upiDeepLink.href = uri;
+
+        updateButtonStyles(validAmount);
+      }
+
+      // Preset Click Listeners
+      presetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const amt = Number(btn.dataset.amount);
+          customAmountInput.value = '';
+          setAmount(amt);
+        });
+      });
+
+      // Custom Amount Input Listener
+      customAmountInput.addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        if (val >= 1) {
+          setAmount(val);
+        }
+      });
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.remove('opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0');
+        }, 2200);
+      }
+
+      // Draw a rounded rectangle path (cross-browser safe)
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      // Render a crisp shareable PNG card containing the dynamic amount & UPI QR
+      function renderShareableQrBlob(amount) {
+        return new Promise((resolve, reject) => {
+          const formattedAmt = `₹${Number(amount).toLocaleString('en-IN')}`;
+          const uri = buildUpiUri(amount);
+
+          // Generate a high-resolution QR on a temporary untainted canvas
+          const hiResQrCanvas = document.createElement('canvas');
+          new QRious({
+            element: hiResQrCanvas,
+            value: uri,
+            size: 440,
+            level: 'M',
+            background: '#ffffff',
+            foreground: '#0f172a'
+          });
+
+          const width = 720;
+          const height = 920;
+          const cardCanvas = document.createElement('canvas');
+          cardCanvas.width = width;
+          cardCanvas.height = height;
+          const ctx = cardCanvas.getContext('2d');
+
+          // Outer subtle backdrop
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(0, 0, width, height);
+
+          // Main white card
+          const pad = 32;
+          const cardW = width - pad * 2;
+          const cardH = height - pad * 2;
+          ctx.save();
+          drawRoundedRect(ctx, pad, pad, cardW, cardH, 32);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.stroke();
+          ctx.clip();
+
+          // Top warm accent bar
+          const headerGrad = ctx.createLinearGradient(pad, pad, width - pad, pad + 110);
+          headerGrad.addColorStop(0, '#fffbeb');
+          headerGrad.addColorStop(0.5, '#fff7ed');
+          headerGrad.addColorStop(1, '#f0f9ff');
+          ctx.fillStyle = headerGrad;
+          ctx.fillRect(pad, pad, cardW, 126);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillRect(pad, pad + 126, cardW, 1.5);
+          ctx.restore();
+
+          // Creator title & subtitle
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 30px "Plus Jakarta Sans", Inter, system-ui, sans-serif';
+          ctx.fillText(`Support ${PAYEE_NAME}`, width / 2, 92);
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = '500 17px Inter, system-ui, sans-serif';
+          ctx.fillText('Direct UPI • 0% Platform Fee', width / 2, 126);
+
+          // Locked amount pill
+          const pillText = `Amount Locked: ${formattedAmt}`;
+          ctx.font = '700 20px Inter, system-ui, sans-serif';
+          const pillW = Math.max(240, ctx.measureText(pillText).width + 48);
+          const pillH = 44;
+          const pillX = (width - pillW) / 2;
+          const pillY = 184;
+          drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 22);
+          ctx.fillStyle = '#fef3c7';
+          ctx.fill();
+
+          ctx.fillStyle = '#92400e';
+          ctx.fillText(pillText, width / 2, pillY + 29);
+
+          // White QR container box
+          const qrBoxSize = 480;
+          const qrBoxX = (width - qrBoxSize) / 2;
+          const qrBoxY = 250;
+          drawRoundedRect(ctx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 24);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.stroke();
+
+          ctx.drawImage(hiResQrCanvas, qrBoxX + 20, qrBoxY + 20, 440, 440);
+
+          // Scan caption
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 24px "Plus Jakarta Sans", Inter, system-ui, sans-serif';
+          ctx.fillText(`Scan to pay ${formattedAmt} via any UPI app`, width / 2, 774);
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = '500 16px Inter, system-ui, sans-serif';
+          ctx.fillText('GPay • PhonePe • Paytm • BHIM UPI', width / 2, 804);
+
+          // UPI ID badge at bottom
+          const upiText = `UPI ID: ${UPI_ID}`;
+          ctx.font = '600 16px ui-monospace, SFMono-Regular, Menlo, monospace';
+          const upiW = Math.min(cardW - 64, ctx.measureText(upiText).width + 40);
+          const upiX = (width - upiW) / 2;
+          drawRoundedRect(ctx, upiX, 824, upiW, 34, 12);
+          ctx.fillStyle = '#f1f5f9';
+          ctx.fill();
+          ctx.fillStyle = '#334155';
+          ctx.fillText(upiText, width / 2, 847);
+
+          cardCanvas.toBlob((blob) => {
+            if (!blob) {
+              reject(new Error('Failed to generate QR image.'));
+              return;
+            }
+            resolve(blob);
+          }, 'image/png');
+        });
+      }
+
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // Copy UPI ID with Fallback
+      copyUpiBtn.addEventListener('click', () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = UPI_ID;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        copyUpiBtn.textContent = 'Copied!';
+        showToast('UPI ID copied to clipboard!');
+        setTimeout(() => {
+          copyUpiBtn.textContent = 'Copy ID';
+        }, 2000);
+      });
+
+      // Download Dynamic QR Image
+      downloadQrBtn.addEventListener('click', async () => {
+        try {
+          const blob = await renderShareableQrBlob(selectedAmount);
+          const filename = `prashanth-upi-qr-${selectedAmount}rs.png`;
+          triggerBlobDownload(blob, filename);
+          showToast(`QR image for ₹${selectedAmount} downloaded!`);
+        } catch (err) {
+          showToast('Could not export QR image.');
+        }
+      });
+
+      // Share Dynamic QR Image (Web Share -> Clipboard Image -> Download fallback)
+      shareQrBtn.addEventListener('click', async () => {
+        try {
+          const blob = await renderShareableQrBlob(selectedAmount);
+          const filename = `prashanth-upi-qr-${selectedAmount}rs.png`;
+          const file = new File([blob], filename, { type: 'image/png' });
+
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: `Support ${PAYEE_NAME} (₹${selectedAmount})`,
+              text: `Scan this UPI QR to pay ₹${selectedAmount} to ${PAYEE_NAME} (${UPI_ID}).`
+            });
+            return;
+          }
+
+          if (navigator.clipboard && window.ClipboardItem) {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            showToast(`₹${selectedAmount} QR image copied to clipboard!`);
+            return;
+          }
+
+          triggerBlobDownload(blob, filename);
+          showToast(`QR image for ₹${selectedAmount} downloaded!`);
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          try {
+            const blob = await renderShareableQrBlob(selectedAmount);
+            triggerBlobDownload(blob, `prashanth-upi-qr-${selectedAmount}rs.png`);
+            showToast(`QR image for ₹${selectedAmount} downloaded!`);
+          } catch (_) {
+            showToast('Could not share QR image.');
+          }
+        }
+      });
+
+      // Thank You State Handler
+      confirmPaidBtn.addEventListener('click', () => {
+        const name = supporterNameInput.value.trim();
+        const note = supporterNoteInput.value.trim();
+
+        thankYouName.textContent = name ? `, ${name}` : '';
+        thankYouAmount.textContent = `₹${selectedAmount}`;
+
+        if (note) {
+          thankYouNoteText.textContent = `"${note}"`;
+          thankYouNoteBox.classList.remove('hidden');
+        } else {
+          thankYouNoteBox.classList.add('hidden');
+        }
+
+        donationCard.classList.add('hidden');
+        thankYouCard.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Reset Back to Donation View
+      resetBtn.addEventListener('click', () => {
+        thankYouCard.classList.add('hidden');
+        donationCard.classList.remove('hidden');
+      });
+
+      // Initial Render (Defaults to ₹100)
+      setAmount(DEFAULT_AMOUNT);
+    })();
+  </script>
+</body>
+</html>
